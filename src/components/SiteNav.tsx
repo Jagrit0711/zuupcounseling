@@ -88,27 +88,27 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-3">
               <li>
                 <a href="https://zuup.dev" target="_blank" rel="noreferrer" className={linkCls}>
-                  <Globe className="h-3.5 w-3.5" /> Zuup.dev <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  <Globe className="h-3.5 w-3.5" /><span>Zuup.dev</span><ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a href="https://code.zuup.dev" target="_blank" rel="noreferrer" className={linkCls}>
-                  <Code2 className="h-3.5 w-3.5" /> ZuupCode <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  <Code2 className="h-3.5 w-3.5" /><span>ZuupCode</span><ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a href="https://time.zuup.dev" target="_blank" rel="noreferrer" className={linkCls}>
-                  <Timer className="h-3.5 w-3.5" /> ZuupTime <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  <Timer className="h-3.5 w-3.5" /><span>ZuupTime</span><ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a href="https://zuup.dev/apply" target="_blank" rel="noreferrer" className={linkCls}>
-                  Hiring · State Heads <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  <span>Hiring · State Heads</span><ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a href="https://zuup.dev/our-story" target="_blank" rel="noreferrer" className={linkCls}>
-                  Our Story <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  <span>Our Story</span><ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
             </ul>
@@ -120,17 +120,17 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-3">
               <li>
                 <a href="mailto:jagrit@zuup.dev" className={linkCls}>
-                  <Mail className="h-3.5 w-3.5" /> jagrit@zuup.dev
+                  <Mail className="h-3.5 w-3.5" /><span>jagrit@zuup.dev</span>
                 </a>
               </li>
               <li>
                 <a href="tel:+911135504576" className={linkCls}>
-                  <Phone className="h-3.5 w-3.5" /> +91 113-550-4576
+                  <Phone className="h-3.5 w-3.5" /><span>+91 113-550-4576</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.linkedin.com/in/jagritsachdev" target="_blank" rel="noreferrer" className={linkCls}>
-                  <Linkedin className="h-3.5 w-3.5" /> Jagrit Sachdev
+                  <Linkedin className="h-3.5 w-3.5" /><span>Jagrit Sachdev</span>
                 </a>
               </li>
             </ul>
