@@ -18,7 +18,7 @@ function Mission() {
   return (
     <div className="min-h-screen">
       <SiteNav />
-      <main className="mx-auto max-w-3xl px-5 py-20">
+      <main id="main" className="mx-auto max-w-3xl px-5 py-20">
         <h1 className="text-balance text-5xl font-bold tracking-tight sm:text-6xl">
           We're building for the students <span className="text-gradient-primary">no one builds for.</span>
         </h1>

@@ -17,7 +17,7 @@ function Privacy() {
   return (
     <div className="min-h-screen">
       <SiteNav />
-      <main className="mx-auto max-w-3xl px-5 py-20">
+      <main id="main" className="mx-auto max-w-3xl px-5 py-20">
         <h1 className="text-5xl font-bold tracking-tight">Privacy Policy</h1>
         <p className="mt-4 text-muted-foreground">Short and honest. The way it should be.</p>
         <div className="mt-10 space-y-6 text-lg text-muted-foreground">
