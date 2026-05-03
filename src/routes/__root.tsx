@@ -1,6 +1,8 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, ScriptOnce } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+
+const consoleScript = `console.log("%c We didn't know you were that smart 🧠", "color:#ff5577;font-size:16px;font-weight:bold;padding:8px 0;");`;
 
 function NotFoundComponent() {
   return (
@@ -58,6 +60,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <ScriptOnce>{consoleScript}</ScriptOnce>
         <Scripts />
       </body>
     </html>
