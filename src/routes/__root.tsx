@@ -1,8 +1,6 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts, ScriptOnce } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
-
-const consoleScript = `console.log("%c We didn't know you were that smart 🧠", "color:#ff5577;font-size:16px;font-weight:bold;padding:8px 0;");`;
 
 function NotFoundComponent() {
   return (
@@ -35,10 +33,14 @@ export const Route = createRootRoute({
       { name: "description", content: "Study abroad & startup mentorship for students. Free-first. No gatekeeping." },
       { name: "author", content: "Zuup" },
       { property: "og:title", content: "Counseling by Zuup" },
-      { property: "og:description", content: "Global opportunities. No gatekeeping." },
+      { property: "og:description", content: "Study abroad & startup mentorship for students. Free-first. No gatekeeping." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Counseling by Zuup" },
+      { name: "twitter:description", content: "Study abroad & startup mentorship for students. Free-first. No gatekeeping." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/58e66553-f2e1-4482-94f9-af286c9caba8" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/58e66553-f2e1-4482-94f9-af286c9caba8" },
     ],
     links: [
       {
@@ -60,7 +62,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        <ScriptOnce>{consoleScript}</ScriptOnce>
         <Scripts />
       </body>
     </html>
