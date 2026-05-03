@@ -19,14 +19,16 @@ function Index() {
   return (
     <div className="min-h-screen">
       <SiteNav />
-      <Hero />
-      <Problem />
-      <WhatWeDo />
-      <HowItWorks />
-      <Pricing />
-      <Emotional />
-      <WhyZuup />
-      <FinalCTA />
+      <main id="main">
+        <Hero />
+        <Problem />
+        <WhatWeDo />
+        <HowItWorks />
+        <Pricing />
+        <Emotional />
+        <WhyZuup />
+        <FinalCTA />
+      </main>
       <SiteFooter />
     </div>
   );
