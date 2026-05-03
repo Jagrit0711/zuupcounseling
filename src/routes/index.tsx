@@ -1,26 +1,252 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteNav, SiteFooter, CAL_URL } from "@/components/SiteNav";
+import { Globe2, Rocket, ShieldCheck, Sparkles, ArrowRight, Check, X } from "lucide-react";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Counseling by Zuup — Your marks don't define your future" },
+      { name: "description", content: "Study abroad guidance & startup mentorship for students who don't have money, connections, or perfect grades. Free-first model. Book a free call." },
+      { property: "og:title", content: "Counseling by Zuup — Your marks don't define your future" },
+      { property: "og:description", content: "Global opportunities. No gatekeeping. Real guidance for doers — not just toppers." },
+      { property: "og:type", content: "website" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen">
+      <SiteNav />
+      <Hero />
+      <Problem />
+      <WhatWeDo />
+      <HowItWorks />
+      <Pricing />
+      <Emotional />
+      <WhyZuup />
+      <FinalCTA />
+      <SiteFooter />
     </div>
   );
 }
 
-function Index() {
-  return <PlaceholderIndex />;
+function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px] animate-float-glow" />
+      </div>
+      <div className="mx-auto max-w-4xl px-5 pb-16 pt-20 text-center sm:pt-28">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm text-primary">
+          <Sparkles className="h-3.5 w-3.5" /> Student-first · Free for those who need it
+        </div>
+        <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
+          Your marks don't <br className="hidden sm:block" />
+          <span className="text-gradient-primary">define your future.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground sm:text-xl">
+          Study abroad or build something real — even if you don't have money, connections, or perfect grades.
+        </p>
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={CAL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-glow inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-primary-glow px-7 py-4 text-base font-semibold text-primary-foreground sm:w-auto"
+          >
+            Book a Free Call <ArrowRight className="h-4 w-4" />
+          </a>
+          <a
+            href="#how"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-card/40 px-7 py-4 text-base font-semibold text-foreground backdrop-blur transition-colors hover:bg-accent sm:w-auto"
+          >
+            How It Works
+          </a>
+        </div>
+        <p className="mt-8 text-sm text-muted-foreground">
+          Global opportunities. <span className="text-foreground">No gatekeeping.</span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Problem() {
+  const points = [
+    "Counseling that costs lakhs",
+    "Focus only on toppers and rank-holders",
+    "Constant pressure to take education loans",
+    "Generic advice, no real guidance",
+  ];
+  return (
+    <section className="mx-auto max-w-5xl px-5 py-20">
+      <h2 className="text-center text-4xl font-bold tracking-tight sm:text-5xl">
+        The system isn't <span className="text-gradient-primary">built for everyone.</span>
+      </h2>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+        Most students are quietly told to settle. We disagree.
+      </p>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        {points.map((p) => (
+          <div key={p} className="glass-card flex items-start gap-3 rounded-2xl p-5">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-destructive/15 text-destructive">
+              <X className="h-4 w-4" />
+            </div>
+            <p className="text-base text-foreground">{p}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function WhatWeDo() {
+  return (
+    <section className="mx-auto max-w-5xl px-5 py-20">
+      <h2 className="text-center text-4xl font-bold tracking-tight sm:text-5xl">What we do</h2>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <Card
+          icon={<Globe2 className="h-6 w-6" />}
+          title="Study Abroad"
+          items={["UG + PG guidance", "Profile-based strategy", "Non-topper friendly approach"]}
+        />
+        <Card
+          icon={<Rocket className="h-6 w-6" />}
+          title="Build Your Path"
+          items={["Startup ideas → execution", "Projects that actually matter", "Skill-first growth"]}
+        />
+      </div>
+    </section>
+  );
+}
+
+function Card({ icon, title, items }: { icon: React.ReactNode; title: string; items: string[] }) {
+  return (
+    <div className="glass-card group relative overflow-hidden rounded-3xl p-8 transition-all hover:border-primary/30">
+      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-3xl transition-opacity group-hover:opacity-100" />
+      <div className="relative">
+        <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground">
+          {icon}
+        </div>
+        <h3 className="text-2xl font-bold">{title}</h3>
+        <ul className="mt-4 space-y-2">
+          {items.map((i) => (
+            <li key={i} className="flex items-center gap-2 text-muted-foreground">
+              <Check className="h-4 w-4 text-primary" /> {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    { n: "01", t: "Book a call", d: "Free 30-minute conversation. Zero commitment." },
+    { n: "02", t: "We understand you", d: "Your situation, goals, constraints — no judgement." },
+    { n: "03", t: "Get a clear path", d: "A roadmap built around you, not a template." },
+    { n: "04", t: "Weekly guidance", d: "Ongoing support so you actually execute." },
+  ];
+  return (
+    <section id="how" className="mx-auto max-w-6xl px-5 py-20">
+      <h2 className="text-center text-4xl font-bold tracking-tight sm:text-5xl">How it works</h2>
+      <div className="mt-12 grid gap-4 md:grid-cols-4">
+        {steps.map((s) => (
+          <div key={s.n} className="glass-card rounded-2xl p-6">
+            <div className="text-gradient-primary text-3xl font-bold">{s.n}</div>
+            <h3 className="mt-2 text-lg font-semibold">{s.t}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  return (
+    <section className="mx-auto max-w-4xl px-5 py-20">
+      <h2 className="text-center text-4xl font-bold tracking-tight sm:text-5xl">
+        No one should pay to <span className="text-gradient-primary">figure out their life.</span>
+      </h2>
+      <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="glass-card rounded-3xl p-8">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Free</p>
+          <p className="mt-2 text-4xl font-bold">₹0</p>
+          <p className="mt-2 text-muted-foreground">For everyone who needs it. No catch, no asterisk.</p>
+        </div>
+        <div className="glass-card rounded-3xl border-primary/30 p-8">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Optional Support</p>
+          <p className="mt-2 text-4xl font-bold">₹3,000<span className="text-base font-normal text-muted-foreground">/mo</span></p>
+          <p className="mt-2 text-muted-foreground">Only if you can afford it. Helps us reach more students.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Emotional() {
+  return (
+    <section className="relative mx-auto max-w-4xl px-5 py-20 text-center">
+      <h2 className="text-balance text-4xl font-bold tracking-tight sm:text-6xl">
+        Not built for toppers. <br />
+        <span className="text-gradient-primary">Built for doers.</span>
+      </h2>
+      <div className="mx-auto mt-8 max-w-2xl space-y-3 text-lg text-muted-foreground">
+        <p>If you've been told you're <span className="text-foreground">average</span> — this is for you.</p>
+        <p>If you want more but don't know how — <span className="text-foreground">this is for you.</span></p>
+      </div>
+    </section>
+  );
+}
+
+function WhyZuup() {
+  const items = [
+    "No commissions from universities",
+    "No university tie-ups influencing advice",
+    "No loan pushing or financial pressure",
+    "Just real, honest guidance",
+  ];
+  return (
+    <section className="mx-auto max-w-5xl px-5 py-20">
+      <h2 className="text-center text-4xl font-bold tracking-tight sm:text-5xl">Why Zuup</h2>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        {items.map((i) => (
+          <div key={i} className="glass-card flex items-center gap-3 rounded-2xl p-5">
+            <ShieldCheck className="h-5 w-5 shrink-0 text-primary" />
+            <span>{i}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FinalCTA() {
+  return (
+    <section className="mx-auto max-w-4xl px-5 py-24">
+      <div className="glass-card relative overflow-hidden rounded-3xl p-10 text-center sm:p-16">
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-60">
+          <div className="absolute left-1/2 top-0 h-60 w-[600px] -translate-x-1/2 rounded-full bg-primary/30 blur-3xl" />
+        </div>
+        <h2 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+          Talk to someone who <span className="text-gradient-primary">actually gets it.</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+          A free 30-minute call. No sales pitch, no pressure. Just clarity.
+        </p>
+        <a
+          href={CAL_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="btn-glow mt-8 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-primary-glow px-8 py-4 text-base font-semibold text-primary-foreground"
+        >
+          Book Your Call <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+    </section>
+  );
 }
