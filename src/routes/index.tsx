@@ -277,19 +277,98 @@ function Story() {
     },
   ];
 
-  const fullRideUnis = [
-    { name: "NYU", note: "AnBryce Scholarship — full tuition" },
-    { name: "Harvard", note: "Free if family income < $85k" },
-    { name: "Yale", note: "100% need met, no loans" },
-    { name: "Princeton", note: "Free tuition + room + board < $100k" },
-    { name: "Stanford", note: "Knight-Hennessy + need-based full" },
-    { name: "MIT", note: "Free if family income < $100k" },
-    { name: "Columbia", note: "100% demonstrated need" },
-    { name: "Penn", note: "Grant-only aid, no loans" },
-    { name: "Dartmouth", note: "Free if family income < $125k" },
-    { name: "Brown", note: "100% need met" },
-    { name: "Cornell", note: "Need-blind for US, generous intl aid" },
-    { name: "Davis UWC", note: "Full ride at 90+ partner colleges" },
+  const fullRideUnis: { name: string; domain: string; country: string; note: string }[] = [
+    // USA — Ivies + Elites
+    { name: "NYU", domain: "nyu.edu", country: "🇺🇸", note: "AnBryce — full tuition" },
+    { name: "Harvard", domain: "harvard.edu", country: "🇺🇸", note: "Free if family income < $85k" },
+    { name: "Yale", domain: "yale.edu", country: "🇺🇸", note: "100% need met, no loans" },
+    { name: "Princeton", domain: "princeton.edu", country: "🇺🇸", note: "Full ride < $100k income" },
+    { name: "Stanford", domain: "stanford.edu", country: "🇺🇸", note: "Knight-Hennessy + need-based" },
+    { name: "MIT", domain: "mit.edu", country: "🇺🇸", note: "Free if income < $100k" },
+    { name: "Columbia", domain: "columbia.edu", country: "🇺🇸", note: "100% demonstrated need" },
+    { name: "UPenn", domain: "upenn.edu", country: "🇺🇸", note: "Grant-only aid, no loans" },
+    { name: "Dartmouth", domain: "dartmouth.edu", country: "🇺🇸", note: "Free if income < $125k" },
+    { name: "Brown", domain: "brown.edu", country: "🇺🇸", note: "100% need met" },
+    { name: "Cornell", domain: "cornell.edu", country: "🇺🇸", note: "Need-blind for US students" },
+    { name: "Duke", domain: "duke.edu", country: "🇺🇸", note: "Karsh Intl — full ride" },
+    { name: "Vanderbilt", domain: "vanderbilt.edu", country: "🇺🇸", note: "Cornelius Vanderbilt Scholarship" },
+    { name: "WashU", domain: "wustl.edu", country: "🇺🇸", note: "Danforth Scholars — full ride" },
+    { name: "Notre Dame", domain: "nd.edu", country: "🇺🇸", note: "100% need met" },
+    { name: "USC", domain: "usc.edu", country: "🇺🇸", note: "Trustee & Mork — full ride" },
+    { name: "Emory", domain: "emory.edu", country: "🇺🇸", note: "Emory Scholars Program" },
+    { name: "Rice", domain: "rice.edu", country: "🇺🇸", note: "Free tuition < $140k income" },
+    { name: "Caltech", domain: "caltech.edu", country: "🇺🇸", note: "Free tuition < $100k" },
+    { name: "Johns Hopkins", domain: "jhu.edu", country: "🇺🇸", note: "100% need, no loans" },
+    { name: "Northwestern", domain: "northwestern.edu", country: "🇺🇸", note: "100% need met, no loans" },
+    { name: "U Chicago", domain: "uchicago.edu", country: "🇺🇸", note: "Odyssey — free tuition" },
+    { name: "Amherst", domain: "amherst.edu", country: "🇺🇸", note: "Need-blind, full ride" },
+    { name: "Williams", domain: "williams.edu", country: "🇺🇸", note: "All-grant, no loans" },
+    { name: "Pomona", domain: "pomona.edu", country: "🇺🇸", note: "100% need, no loans" },
+    { name: "Davis UWC", domain: "davisuwcscholars.org", country: "🇺🇸", note: "Full ride · 90+ colleges" },
+
+    // UK
+    { name: "Oxford", domain: "ox.ac.uk", country: "🇬🇧", note: "Reach Oxford · Crankstart" },
+    { name: "Cambridge", domain: "cam.ac.uk", country: "🇬🇧", note: "Gates Cambridge — full ride" },
+    { name: "LSE", domain: "lse.ac.uk", country: "🇬🇧", note: "Undergrad Support Scheme" },
+    { name: "Imperial", domain: "imperial.ac.uk", country: "🇬🇧", note: "President's Scholarship" },
+    { name: "UCL", domain: "ucl.ac.uk", country: "🇬🇧", note: "Global Undergrad Scholarships" },
+    { name: "Edinburgh", domain: "ed.ac.uk", country: "🇬🇧", note: "Edinburgh Global awards" },
+    { name: "St Andrews", domain: "st-andrews.ac.uk", country: "🇬🇧", note: "Global Excellence awards" },
+
+    // Canada
+    { name: "U Toronto", domain: "utoronto.ca", country: "🇨🇦", note: "Lester B. Pearson — full ride" },
+    { name: "UBC", domain: "ubc.ca", country: "🇨🇦", note: "Intl Major Entrance Schol." },
+    { name: "McGill", domain: "mcgill.ca", country: "🇨🇦", note: "Major Entrance Scholarships" },
+    { name: "Waterloo", domain: "uwaterloo.ca", country: "🇨🇦", note: "President's Intl Scholarship" },
+
+    // Europe
+    { name: "Sciences Po", domain: "sciencespo.fr", country: "🇫🇷", note: "Émile Boutmy — full tuition" },
+    { name: "École Polytechnique", domain: "polytechnique.edu", country: "🇫🇷", note: "Bachelor scholarships" },
+    { name: "TU Munich", domain: "tum.de", country: "🇩🇪", note: "Tuition-free + DAAD" },
+    { name: "Heidelberg", domain: "uni-heidelberg.de", country: "🇩🇪", note: "Tuition-free + DAAD" },
+    { name: "ETH Zürich", domain: "ethz.ch", country: "🇨🇭", note: "ETH Excellence Scholarship" },
+    { name: "EPFL", domain: "epfl.ch", country: "🇨🇭", note: "Excellence Fellowships" },
+    { name: "Bocconi", domain: "unibocconi.eu", country: "🇮🇹", note: "Full tuition merit awards" },
+    { name: "IE University", domain: "ie.edu", country: "🇪🇸", note: "IE Foundation scholarships" },
+    { name: "Trinity Dublin", domain: "tcd.ie", country: "🇮🇪", note: "Global Excellence awards" },
+    { name: "KU Leuven", domain: "kuleuven.be", country: "🇧🇪", note: "Science@Leuven scholarships" },
+    { name: "Karolinska", domain: "ki.se", country: "🇸🇪", note: "Global Master's scholarships" },
+    { name: "Lund", domain: "lunduniversity.lu.se", country: "🇸🇪", note: "Global Scholarship" },
+
+    // Aus / NZ
+    { name: "U Melbourne", domain: "unimelb.edu.au", country: "🇦🇺", note: "Intl Undergrad Scholarship" },
+    { name: "ANU", domain: "anu.edu.au", country: "🇦🇺", note: "Chancellor's Intl Scholarship" },
+    { name: "U Sydney", domain: "sydney.edu.au", country: "🇦🇺", note: "Sydney Scholars Awards" },
+    { name: "U Auckland", domain: "auckland.ac.nz", country: "🇳🇿", note: "Intl Excellence Scholarship" },
+
+    // Asia
+    { name: "NUS", domain: "nus.edu.sg", country: "🇸🇬", note: "Science & Tech Undergrad Schol." },
+    { name: "NTU Singapore", domain: "ntu.edu.sg", country: "🇸🇬", note: "Nanyang Scholarship — full ride" },
+    { name: "HKU", domain: "hku.hk", country: "🇭🇰", note: "HKU Foundation Entrance Schol." },
+    { name: "HKUST", domain: "hkust.hk", country: "🇭🇰", note: "Full tuition merit scholarships" },
+    { name: "U Tokyo", domain: "u-tokyo.ac.jp", country: "🇯🇵", note: "MEXT — full ride + stipend" },
+    { name: "Waseda", domain: "waseda.jp", country: "🇯🇵", note: "Intl Student Scholarship" },
+    { name: "KAIST", domain: "kaist.ac.kr", country: "🇰🇷", note: "Intl Student Scholarship" },
+    { name: "Seoul Nat'l", domain: "snu.ac.kr", country: "🇰🇷", note: "SNU Global Scholarship" },
+    { name: "Tsinghua", domain: "tsinghua.edu.cn", country: "🇨🇳", note: "Schwarzman + CSC — full ride" },
+    { name: "Peking", domain: "pku.edu.cn", country: "🇨🇳", note: "Yenching + CSC scholarships" },
+
+    // Middle East / Africa / LatAm
+    { name: "NYU Abu Dhabi", domain: "nyuad.nyu.edu", country: "🇦🇪", note: "Need-blind · full rides common" },
+    { name: "KAUST", domain: "kaust.edu.sa", country: "🇸🇦", note: "Full ride + stipend" },
+    { name: "Ashesi", domain: "ashesi.edu.gh", country: "🇬🇭", note: "MasterCard Foundation Scholars" },
+    { name: "AIMS", domain: "aims.ac.za", country: "🇿🇦", note: "Full ride STEM master's" },
+    { name: "Tec de Monterrey", domain: "tec.mx", country: "🇲🇽", note: "Líderes del Mañana — full ride" },
+
+    // Cross-border programs
+    { name: "Schwarzman Scholars", domain: "schwarzmanscholars.org", country: "🌍", note: "Full ride · master's @ Tsinghua" },
+    { name: "Rhodes Scholarship", domain: "rhodeshouse.ox.ac.uk", country: "🌍", note: "Full ride · Oxford" },
+    { name: "Chevening", domain: "chevening.org", country: "🌍", note: "UK gov · full master's funding" },
+    { name: "Fulbright", domain: "fulbrightonline.org", country: "🌍", note: "Full ride to study in the US" },
+    { name: "Erasmus Mundus", domain: "eacea.ec.europa.eu", country: "🌍", note: "Joint EU master's · full ride" },
+    { name: "DAAD", domain: "daad.de", country: "🌍", note: "Germany · full funding + stipend" },
+    { name: "MEXT", domain: "studyinjapan.go.jp", country: "🌍", note: "Japan gov · full ride + stipend" },
+    { name: "MasterCard Foundation", domain: "mastercardfdn.org", country: "🌍", note: "Full ride · 30+ partner unis" },
   ];
   return (
     <section
@@ -330,7 +409,7 @@ function Story() {
           </ol>
         </div>
 
-        <aside className="space-y-6 md:pt-16">
+        <aside className="md:pt-16">
           <div className="glass-card relative overflow-hidden rounded-3xl p-8">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-3xl" />
             <div className="relative">
@@ -351,30 +430,71 @@ function Story() {
               </div>
             </div>
           </div>
-
-          <div className="glass-card rounded-3xl p-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Schools that give full rides
-            </p>
-            <p className="mt-2 text-lg font-bold leading-tight">
-              You don't need rich parents. You need the right form, on time.
-            </p>
-            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {fullRideUnis.map((u) => (
-                <li
-                  key={u.name}
-                  className="rounded-xl border border-border/60 bg-background/40 px-3 py-2"
-                >
-                  <p className="text-sm font-bold">{u.name}</p>
-                  <p className="text-[11px] leading-snug text-muted-foreground">{u.note}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[11px] text-muted-foreground">
-              Aid policies as published by each university. Eligibility varies by income, citizenship and admission round.
-            </p>
-          </div>
         </aside>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-5 pb-24">
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
+            Full rides exist · Worldwide
+          </p>
+          <h3 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+            You don't need rich parents. <span className="text-gradient-primary">You need the right form, on time.</span>
+          </h3>
+          <p className="mt-3 text-muted-foreground">
+            A non-exhaustive list of universities and programs that pay 100% — across the US, UK, Europe, Asia, Africa, and beyond. Many need-based. Many merit. All real. All public.
+          </p>
+        </div>
+
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {fullRideUnis.map((u) => (
+            <li
+              key={u.name}
+              className="glass-card group flex items-center gap-3 rounded-2xl p-3 transition-colors hover:border-primary/40"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-white">
+                <img
+                  src={`https://www.google.com/s2/favicons?domain=${u.domain}&sz=64`}
+                  alt={`${u.name} logo`}
+                  loading="lazy"
+                  width={32}
+                  height={32}
+                  className="h-7 w-7 object-contain"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold">
+                  <span className="mr-1">{u.country}</span>
+                  {u.name}
+                </p>
+                <p className="truncate text-[11px] leading-snug text-muted-foreground">
+                  {u.note}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 text-xs text-muted-foreground">
+          Aid policies as published by each university or program. Eligibility varies by income, citizenship, course, and admission round. Logos via favicon — trademarks belong to their owners; use here is informational only.
+        </p>
+
+        <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <a
+            href={CAL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-glow inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-primary-glow px-6 py-3 text-sm font-semibold text-primary-foreground"
+          >
+            See which ones fit you <ArrowRight className="h-4 w-4" />
+          </a>
+          <p className="text-sm text-muted-foreground">
+            …and many, many more we'll map to your profile on the call.
+          </p>
+        </div>
       </div>
     </section>
   );
