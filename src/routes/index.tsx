@@ -330,7 +330,7 @@ function Story() {
           </ol>
         </div>
 
-        <aside className="md:pt-16">
+        <aside className="space-y-6 md:pt-16">
           <div className="glass-card relative overflow-hidden rounded-3xl p-8">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-3xl" />
             <div className="relative">
@@ -341,24 +341,38 @@ function Story() {
                 Verified outcome
               </p>
               <p className="mt-2 text-3xl font-bold leading-tight">
-                Founder admitted to <span className="text-gradient-primary">NYU</span>
+                <span className="text-gradient-primary">91%</span> tuition aid at NYU
               </p>
               <p className="mt-3 text-muted-foreground">
-                Chose to build Zuup instead — so the next student doesn't lose an opportunity to a form they never heard of.
+                Founder, age 16. Could have been 100% — missed the CSS Profile deadline. That 9% gap is exactly what this exists to close.
               </p>
-
-              <div className="mt-8 border-t border-border/60 pt-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Universities
-                </p>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-background/40 px-4 py-2 text-sm font-semibold">
-                  <span className="h-2 w-2 rounded-full bg-primary" /> NYU
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  More logos added only as real student outcomes are verified. No fake credibility.
-                </p>
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Real outcome · No fake logos
               </div>
             </div>
+          </div>
+
+          <div className="glass-card rounded-3xl p-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Schools that give full rides
+            </p>
+            <p className="mt-2 text-lg font-bold leading-tight">
+              You don't need rich parents. You need the right form, on time.
+            </p>
+            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {fullRideUnis.map((u) => (
+                <li
+                  key={u.name}
+                  className="rounded-xl border border-border/60 bg-background/40 px-3 py-2"
+                >
+                  <p className="text-sm font-bold">{u.name}</p>
+                  <p className="text-[11px] leading-snug text-muted-foreground">{u.note}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[11px] text-muted-foreground">
+              Aid policies as published by each university. Eligibility varies by income, citizenship and admission round.
+            </p>
           </div>
         </aside>
       </div>
