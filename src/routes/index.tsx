@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav, SiteFooter, CAL_URL } from "@/components/SiteNav";
-import { Globe2, Rocket, ShieldCheck, Sparkles, ArrowRight, Check, X } from "lucide-react";
+import { Globe2, Rocket, ShieldCheck, Sparkles, ArrowRight, Check, X, GraduationCap } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,9 +30,11 @@ function Index() {
         <Problem />
         <WhatWeDo />
         <HowItWorks />
+        <Story />
         <Pricing />
         <Emotional />
         <WhyZuup />
+        <FAQ />
         <FinalCTA />
       </main>
       <SiteFooter />
@@ -249,6 +257,143 @@ function FinalCTA() {
           Book Your Call <ArrowRight className="h-4 w-4" />
         </a>
       </div>
+    </section>
+  );
+}
+
+function Story() {
+  const beats = [
+    {
+      label: "The problem",
+      text: "I got into NYU. No counsellor. No coaching. No family connections. Just figuring it out alone at 16.",
+    },
+    {
+      label: "The gap",
+      text: "I submitted my CSS Profile late. No one told me what it was. I lost my financial aid because of one form I didn't know existed. That's not a merit problem — that's an information problem.",
+    },
+    {
+      label: "The turn",
+      text: "I'm not going to NYU. But I don't want the next kid to lose an opportunity because no one told them the rules. That's why Zuup Counseling exists.",
+    },
+  ];
+  return (
+    <section
+      id="story"
+      className="relative border-y border-border/60 bg-card/30"
+      aria-labelledby="story-heading"
+    >
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1.3fr_1fr] md:gap-16 md:py-28">
+        <div>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
+            Why this exists
+          </p>
+          <h2
+            id="story-heading"
+            className="text-balance text-4xl font-bold tracking-tight sm:text-5xl"
+          >
+            One form. <span className="text-gradient-primary">One missed opportunity.</span>
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            By Jagrit Sachdev, founder of Zuup.
+          </p>
+
+          <ol className="mt-10 space-y-8">
+            {beats.map((b, i) => (
+              <li key={b.label} className="relative pl-10">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-xs font-bold text-primary"
+                >
+                  {i + 1}
+                </span>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary/80">
+                  {b.label}
+                </p>
+                <p className="mt-2 text-lg leading-relaxed text-foreground">{b.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <aside className="md:pt-16">
+          <div className="glass-card relative overflow-hidden rounded-3xl p-8">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-3xl" />
+            <div className="relative">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+              <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                Verified outcome
+              </p>
+              <p className="mt-2 text-3xl font-bold leading-tight">
+                Founder admitted to <span className="text-gradient-primary">NYU</span>
+              </p>
+              <p className="mt-3 text-muted-foreground">
+                Chose to build Zuup instead — so the next student doesn't lose an opportunity to a form they never heard of.
+              </p>
+
+              <div className="mt-8 border-t border-border/60 pt-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Universities
+                </p>
+                <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-background/40 px-4 py-2 text-sm font-semibold">
+                  <span className="h-2 w-2 rounded-full bg-primary" /> NYU
+                </div>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  More logos added only as real student outcomes are verified. No fake credibility.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function FAQ() {
+  const items = [
+    {
+      q: "Is this actually free?",
+      a: "Yes. The 30-minute call is free, and ongoing guidance is free for students who can't pay. The optional ₹3,000/mo only exists for families who can afford it and want to help us reach more students. No upsells on the call.",
+    },
+    {
+      q: "Do I need good grades?",
+      a: "No. This is built for students who aren't toppers. Universities abroad look at the full picture — essays, projects, what you've actually done. If you have drive, we can work with your profile as it is.",
+    },
+    {
+      q: "What happens after I book the call?",
+      a: "You get a calendar invite. On the call we ask about your situation, goals, and constraints — no judgement. By the end you walk away with a clear next step, whether you continue with us or not.",
+    },
+  ];
+  return (
+    <section
+      id="faq"
+      className="mx-auto max-w-3xl px-5 py-20"
+      aria-labelledby="faq-heading"
+    >
+      <h2
+        id="faq-heading"
+        className="text-center text-4xl font-bold tracking-tight sm:text-5xl"
+      >
+        Questions, <span className="text-gradient-primary">answered straight.</span>
+      </h2>
+      <Accordion type="single" collapsible className="mt-10 space-y-3">
+        {items.map((it, i) => (
+          <AccordionItem
+            key={it.q}
+            value={`item-${i}`}
+            className="glass-card rounded-2xl border-0 px-6"
+          >
+            <AccordionTrigger className="text-left text-lg font-semibold hover:no-underline">
+              {it.q}
+            </AccordionTrigger>
+            <AccordionContent className="text-base text-muted-foreground">
+              {it.a}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </section>
   );
 }
