@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav, SiteFooter, CAL_URL } from "@/components/SiteNav";
-import { Globe2, Rocket, ShieldCheck, Sparkles, ArrowRight, Check, X } from "lucide-react";
+import { Globe2, Rocket, ShieldCheck, Sparkles, ArrowRight, Check, X, GraduationCap } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
   head: () => ({
