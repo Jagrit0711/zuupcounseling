@@ -30,9 +30,11 @@ function Index() {
         <Problem />
         <WhatWeDo />
         <HowItWorks />
+        <Story />
         <Pricing />
         <Emotional />
         <WhyZuup />
+        <FAQ />
         <FinalCTA />
       </main>
       <SiteFooter />
