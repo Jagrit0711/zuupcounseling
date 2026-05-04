@@ -409,7 +409,7 @@ function Story() {
           </ol>
         </div>
 
-        <aside className="space-y-6 md:pt-16">
+        <aside className="md:pt-16">
           <div className="glass-card relative overflow-hidden rounded-3xl p-8">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-3xl" />
             <div className="relative">
@@ -430,30 +430,71 @@ function Story() {
               </div>
             </div>
           </div>
-
-          <div className="glass-card rounded-3xl p-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Schools that give full rides
-            </p>
-            <p className="mt-2 text-lg font-bold leading-tight">
-              You don't need rich parents. You need the right form, on time.
-            </p>
-            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {fullRideUnis.map((u) => (
-                <li
-                  key={u.name}
-                  className="rounded-xl border border-border/60 bg-background/40 px-3 py-2"
-                >
-                  <p className="text-sm font-bold">{u.name}</p>
-                  <p className="text-[11px] leading-snug text-muted-foreground">{u.note}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[11px] text-muted-foreground">
-              Aid policies as published by each university. Eligibility varies by income, citizenship and admission round.
-            </p>
-          </div>
         </aside>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-5 pb-24">
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
+            Full rides exist · Worldwide
+          </p>
+          <h3 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+            You don't need rich parents. <span className="text-gradient-primary">You need the right form, on time.</span>
+          </h3>
+          <p className="mt-3 text-muted-foreground">
+            A non-exhaustive list of universities and programs that pay 100% — across the US, UK, Europe, Asia, Africa, and beyond. Many need-based. Many merit. All real. All public.
+          </p>
+        </div>
+
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {fullRideUnis.map((u) => (
+            <li
+              key={u.name}
+              className="glass-card group flex items-center gap-3 rounded-2xl p-3 transition-colors hover:border-primary/40"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-white">
+                <img
+                  src={`https://www.google.com/s2/favicons?domain=${u.domain}&sz=64`}
+                  alt={`${u.name} logo`}
+                  loading="lazy"
+                  width={32}
+                  height={32}
+                  className="h-7 w-7 object-contain"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold">
+                  <span className="mr-1">{u.country}</span>
+                  {u.name}
+                </p>
+                <p className="truncate text-[11px] leading-snug text-muted-foreground">
+                  {u.note}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 text-xs text-muted-foreground">
+          Aid policies as published by each university or program. Eligibility varies by income, citizenship, course, and admission round. Logos via favicon — trademarks belong to their owners; use here is informational only.
+        </p>
+
+        <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <a
+            href={CAL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-glow inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-primary-glow px-6 py-3 text-sm font-semibold text-primary-foreground"
+          >
+            See which ones fit you <ArrowRight className="h-4 w-4" />
+          </a>
+          <p className="text-sm text-muted-foreground">
+            …and many, many more we'll map to your profile on the call.
+          </p>
+        </div>
       </div>
     </section>
   );
