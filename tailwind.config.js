@@ -1,4 +1,4 @@
-/** @type {import('tailwindcss').Config} */
+// tailwind.config.js
 module.exports = {
   content: [
     "./index.html",
@@ -8,6 +8,6 @@ module.exports = {
     extend: {},
   },
   plugins: [
-    require("tw-animate-css"),
+    require("tw-animate-css")
   ],
 }
