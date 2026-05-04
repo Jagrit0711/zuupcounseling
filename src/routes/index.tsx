@@ -264,17 +264,32 @@ function FinalCTA() {
 function Story() {
   const beats = [
     {
-      label: "The problem",
-      text: "I got into NYU. No counsellor. No coaching. No family connections. Just figuring it out alone at 16.",
+      label: "Beat 1 — Alone at 16",
+      text: "I got into NYU. No counsellor. No coaching. No family in the loop. Just a 16-year-old with a laptop, late nights, and Google. Nobody around me had done this before — so nobody could tell me what I was missing.",
     },
     {
-      label: "The gap",
-      text: "I submitted my CSS Profile late. No one told me what it was. I lost my financial aid because of one form I didn't know existed. That's not a merit problem — that's an information problem.",
+      label: "Beat 2 — The form nobody told me about",
+      text: "NYU offered me 91% aid on tuition. Massive. Life-changing. But not a full ride — and I could have had the full ride. Why didn't I? Because I submitted my CSS Profile late. One form. One deadline. Nobody around me had even heard the words 'CSS Profile.' That's not a merit problem. That's an information problem — and information is the one thing rich kids quietly inherit and the rest of us have to hunt for.",
     },
     {
-      label: "The turn",
-      text: "I'm not going to NYU. But I don't want the next kid to lose an opportunity because no one told them the rules. That's why Zuup Counseling exists.",
+      label: "Beat 3 — Why this exists",
+      text: "Here's the thing nobody says out loud: in India and most of Asia, the system rewards one type of kid — the JEE kid grinding 14 hours a day, no projects, no skills, no curiosity, just rank. Meanwhile colleges abroad are quietly handing out full rides to students who actually built something, led something, cared about something. That gap is information. Zuup Counseling is free because that information should be free. I lost 9% of my tuition to a deadline I didn't know about. The next kid shouldn't lose anything.",
     },
+  ];
+
+  const fullRideUnis = [
+    { name: "NYU", note: "AnBryce Scholarship — full tuition" },
+    { name: "Harvard", note: "Free if family income < $85k" },
+    { name: "Yale", note: "100% need met, no loans" },
+    { name: "Princeton", note: "Free tuition + room + board < $100k" },
+    { name: "Stanford", note: "Knight-Hennessy + need-based full" },
+    { name: "MIT", note: "Free if family income < $100k" },
+    { name: "Columbia", note: "100% demonstrated need" },
+    { name: "Penn", note: "Grant-only aid, no loans" },
+    { name: "Dartmouth", note: "Free if family income < $125k" },
+    { name: "Brown", note: "100% need met" },
+    { name: "Cornell", note: "Need-blind for US, generous intl aid" },
+    { name: "Davis UWC", note: "Full ride at 90+ partner colleges" },
   ];
   return (
     <section
