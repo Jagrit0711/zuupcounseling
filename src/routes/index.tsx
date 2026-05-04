@@ -264,17 +264,32 @@ function FinalCTA() {
 function Story() {
   const beats = [
     {
-      label: "The problem",
-      text: "I got into NYU. No counsellor. No coaching. No family connections. Just figuring it out alone at 16.",
+      label: "Beat 1 — Alone at 16",
+      text: "I got into NYU. No counsellor. No coaching. No family in the loop. Just a 16-year-old with a laptop, late nights, and Google. Nobody around me had done this before — so nobody could tell me what I was missing.",
     },
     {
-      label: "The gap",
-      text: "I submitted my CSS Profile late. No one told me what it was. I lost my financial aid because of one form I didn't know existed. That's not a merit problem — that's an information problem.",
+      label: "Beat 2 — The form nobody told me about",
+      text: "NYU offered me 91% aid on tuition. Massive. Life-changing. But not a full ride — and I could have had the full ride. Why didn't I? Because I submitted my CSS Profile late. One form. One deadline. Nobody around me had even heard the words 'CSS Profile.' That's not a merit problem. That's an information problem — and information is the one thing rich kids quietly inherit and the rest of us have to hunt for.",
     },
     {
-      label: "The turn",
-      text: "I'm not going to NYU. But I don't want the next kid to lose an opportunity because no one told them the rules. That's why Zuup Counseling exists.",
+      label: "Beat 3 — Why this exists",
+      text: "Here's the thing nobody says out loud: in India and most of Asia, the system rewards one type of kid — the JEE kid grinding 14 hours a day, no projects, no skills, no curiosity, just rank. Meanwhile colleges abroad are quietly handing out full rides to students who actually built something, led something, cared about something. That gap is information. Zuup Counseling is free because that information should be free. I lost 9% of my tuition to a deadline I didn't know about. The next kid shouldn't lose anything.",
     },
+  ];
+
+  const fullRideUnis = [
+    { name: "NYU", note: "AnBryce Scholarship — full tuition" },
+    { name: "Harvard", note: "Free if family income < $85k" },
+    { name: "Yale", note: "100% need met, no loans" },
+    { name: "Princeton", note: "Free tuition + room + board < $100k" },
+    { name: "Stanford", note: "Knight-Hennessy + need-based full" },
+    { name: "MIT", note: "Free if family income < $100k" },
+    { name: "Columbia", note: "100% demonstrated need" },
+    { name: "Penn", note: "Grant-only aid, no loans" },
+    { name: "Dartmouth", note: "Free if family income < $125k" },
+    { name: "Brown", note: "100% need met" },
+    { name: "Cornell", note: "Need-blind for US, generous intl aid" },
+    { name: "Davis UWC", note: "Full ride at 90+ partner colleges" },
   ];
   return (
     <section
@@ -315,7 +330,7 @@ function Story() {
           </ol>
         </div>
 
-        <aside className="md:pt-16">
+        <aside className="space-y-6 md:pt-16">
           <div className="glass-card relative overflow-hidden rounded-3xl p-8">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-3xl" />
             <div className="relative">
@@ -326,24 +341,38 @@ function Story() {
                 Verified outcome
               </p>
               <p className="mt-2 text-3xl font-bold leading-tight">
-                Founder admitted to <span className="text-gradient-primary">NYU</span>
+                <span className="text-gradient-primary">91%</span> tuition aid at NYU
               </p>
               <p className="mt-3 text-muted-foreground">
-                Chose to build Zuup instead — so the next student doesn't lose an opportunity to a form they never heard of.
+                Founder, age 16. Could have been 100% — missed the CSS Profile deadline. That 9% gap is exactly what this exists to close.
               </p>
-
-              <div className="mt-8 border-t border-border/60 pt-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Universities
-                </p>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-background/40 px-4 py-2 text-sm font-semibold">
-                  <span className="h-2 w-2 rounded-full bg-primary" /> NYU
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  More logos added only as real student outcomes are verified. No fake credibility.
-                </p>
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Real outcome · No fake logos
               </div>
             </div>
+          </div>
+
+          <div className="glass-card rounded-3xl p-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Schools that give full rides
+            </p>
+            <p className="mt-2 text-lg font-bold leading-tight">
+              You don't need rich parents. You need the right form, on time.
+            </p>
+            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {fullRideUnis.map((u) => (
+                <li
+                  key={u.name}
+                  className="rounded-xl border border-border/60 bg-background/40 px-3 py-2"
+                >
+                  <p className="text-sm font-bold">{u.name}</p>
+                  <p className="text-[11px] leading-snug text-muted-foreground">{u.note}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[11px] text-muted-foreground">
+              Aid policies as published by each university. Eligibility varies by income, citizenship and admission round.
+            </p>
           </div>
         </aside>
       </div>
