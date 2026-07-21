@@ -1,4 +1,4 @@
-import { createRouter, useRouter } from "@tanstack/react-router";
+import { createRouter, createHashHistory, useRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
@@ -27,6 +27,7 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
 
 export const router = createRouter({
   routeTree,
+  history: import.meta.env.VITE_PREVIEW ? createHashHistory() : undefined,
   context: {},
   scrollRestoration: true,
   defaultPreloadStaleTime: 0,

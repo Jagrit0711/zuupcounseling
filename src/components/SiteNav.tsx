@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   GraduationCap,
   Trophy,
-  Sparkles,
   Heart,
   ArrowUpRight,
 } from "lucide-react";
@@ -19,37 +18,43 @@ const CAL_URL = "https://cal.com/jagritsachdev/30min";
 
 export function SiteNav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Skip to main content
       </a>
-      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
         <Link
           to="/"
-          className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <img src={logo} alt="" aria-hidden="true" className="h-7 w-7" />
-          <span className="text-lg font-bold tracking-tight">
+          <img src={logo} alt="" aria-hidden="true" className="h-7 w-7 rounded" />
+          <span className="font-display text-lg font-semibold tracking-tight">
             Zuup <span className="text-primary">Counseling</span>
           </span>
         </Link>
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
+          <a
+            href="/#board"
+            className="hidden rounded-md px-2 py-1 font-mono text-xs tracking-wide text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline"
+          >
+            THE BOARD
+          </a>
           <Link
             to="/mission"
-            className="hidden rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline"
+            className="hidden rounded-md px-2 py-1 font-mono text-xs tracking-wide text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline"
           >
-            Mission
+            MISSION
           </Link>
           <a
             href={CAL_URL}
             target="_blank"
             rel="noreferrer"
-            className="btn-glow inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-glow px-5 py-2 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="btn-primary px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            Book a Call <span aria-hidden="true">→</span>
+            Book the free call
           </a>
         </div>
       </nav>
@@ -65,7 +70,7 @@ const programs: Col = {
   links: [
     { label: "Counseling — Home", href: "/", internal: "/" },
     { label: "Our Mission", href: "/mission", internal: "/mission" },
-    { label: "Book a Free Call", href: CAL_URL, external: true },
+    { label: "Book the Free Call", href: CAL_URL, external: true },
     { label: "Apply / Hiring", href: "https://zuup.dev/apply", external: true },
     { label: "Our Story", href: "https://zuup.dev/our-story", external: true },
     { label: "Privacy Policy", href: "/privacy", internal: "/privacy" },
@@ -117,7 +122,7 @@ function FooterLink({ link }: { link: FooterLinkItem }) {
 
 function Badge({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-2.5 py-1 text-xs text-muted-foreground">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
       <span className="text-primary" aria-hidden="true">{icon}</span>
       {children}
     </span>
@@ -130,14 +135,14 @@ function ToolCard({ icon, title, sub, href }: { icon: React.ReactNode; title: st
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group flex items-center gap-3 rounded-2xl border border-border bg-card/40 p-4 transition-all hover:border-primary/40 hover:bg-card/70"
+      className="group flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
     >
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground" aria-hidden="true">
+      <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/12 text-primary" aria-hidden="true">
         {icon}
       </span>
       <span className="flex-1">
         <span className="block text-sm font-semibold text-foreground">{title}</span>
-        <span className="block text-xs text-muted-foreground">{sub}</span>
+        <span className="block font-mono text-[11px] text-muted-foreground">{sub}</span>
       </span>
       <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true" />
     </a>
@@ -146,21 +151,15 @@ function ToolCard({ icon, title, sub, href }: { icon: React.ReactNode; title: st
 
 export function SiteFooter() {
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-border/60">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-40 w-[700px] -translate-x-1/2 rounded-full bg-primary/15 blur-[100px]" />
-      </div>
-
+    <footer className="border-t border-border">
       {/* About strip — explains what Zuup is */}
-      <div className="border-b border-border/60 bg-card/20">
+      <div className="border-b border-border bg-card/30">
         <div className="mx-auto max-w-6xl px-5 py-12">
           <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs text-primary">
-                <Sparkles className="h-3 w-3" aria-hidden="true" /> A Zylon Labs Initiative
-              </div>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                What is <span className="text-gradient-primary">Zuup?</span>
+              <p className="eyebrow">A Zylon Labs initiative</p>
+              <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+                What is <span className="text-primary">Zuup?</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Zuup is a teen-led NPO empowering underprivileged youth through free training in
@@ -181,7 +180,7 @@ export function SiteFooter() {
                 href="https://zuup.dev"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+                className="btn-ghost px-4 py-2 text-sm"
               >
                 Visit zuup.dev <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
@@ -189,9 +188,9 @@ export function SiteFooter() {
                 href={CAL_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-glow inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-glow px-5 py-2 text-sm font-semibold text-primary-foreground"
+                className="btn-primary px-5 py-2 text-sm"
               >
-                Book a Free Call <span aria-hidden="true">→</span>
+                Book the free call
               </a>
             </div>
           </div>
@@ -201,9 +200,9 @@ export function SiteFooter() {
       {/* Tools row */}
       <div className="mx-auto max-w-6xl px-5 pt-12">
         <div className="grid gap-3 sm:grid-cols-3">
-          <ToolCard icon={<Code2 className="h-4 w-4" />} title="ZuupCode" sub="Browser IDE · 30+ langs" href="https://code.zuup.dev" />
-          <ToolCard icon={<Timer className="h-4 w-4" />} title="ZuupTime" sub="Coding time tracker" href="https://time.zuup.dev" />
-          <ToolCard icon={<ShieldCheck className="h-4 w-4" />} title="Zuup Auth" sub="OAuth 2.1 · Developer-first" href="https://auth.zuup.dev" />
+          <ToolCard icon={<Code2 className="h-4 w-4" />} title="ZuupCode" sub="BROWSER IDE · 30+ LANGS" href="https://code.zuup.dev" />
+          <ToolCard icon={<Timer className="h-4 w-4" />} title="ZuupTime" sub="CODING TIME TRACKER" href="https://time.zuup.dev" />
+          <ToolCard icon={<ShieldCheck className="h-4 w-4" />} title="Zuup Auth" sub="OAUTH 2.1 · DEVELOPER-FIRST" href="https://auth.zuup.dev" />
         </div>
       </div>
 
@@ -211,9 +210,9 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-5 py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Link to="/" className="flex items-center gap-2">
-              <img src={logo} alt="" aria-hidden="true" className="h-9 w-9" />
-              <span className="text-lg font-bold tracking-tight">
+            <Link to="/" className="flex items-center gap-2.5">
+              <img src={logo} alt="" aria-hidden="true" className="h-9 w-9 rounded" />
+              <span className="font-display text-lg font-semibold tracking-tight">
                 Zuup <span className="text-primary">Counseling</span>
               </span>
             </Link>
@@ -245,21 +244,21 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label={programs.heading} className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">{programs.heading}</h3>
+            <h3 className="eyebrow">{programs.heading}</h3>
             <ul className="mt-4 space-y-3">
               {programs.links.map((l) => <li key={l.label}><FooterLink link={l} /></li>)}
             </ul>
           </nav>
 
           <nav aria-label={ecosystem.heading} className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">{ecosystem.heading}</h3>
+            <h3 className="eyebrow">{ecosystem.heading}</h3>
             <ul className="mt-4 space-y-3">
               {ecosystem.links.map((l) => <li key={l.label}><FooterLink link={l} /></li>)}
             </ul>
           </nav>
 
           <nav aria-label={resources.heading} className="md:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">{resources.heading}</h3>
+            <h3 className="eyebrow">{resources.heading}</h3>
             <ul className="mt-4 space-y-3">
               {resources.links.map((l) => <li key={l.label}><FooterLink link={l} /></li>)}
             </ul>
@@ -267,10 +266,10 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Zuup — Teen-Led NPO · A Zylon Labs Initiative</p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 font-mono text-[11px] text-muted-foreground sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} ZUUP — TEEN-LED NPO · A ZYLON LABS INITIATIVE</p>
           <p className="inline-flex items-center gap-1.5">
-            Made with <Heart className="h-3 w-3 fill-primary text-primary" aria-hidden="true" /> in India
+            MADE WITH <Heart className="h-3 w-3 fill-primary text-primary" aria-hidden="true" /> IN INDIA
           </p>
         </div>
       </div>

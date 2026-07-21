@@ -19,8 +19,9 @@ function Mission() {
     <div className="min-h-screen">
       <SiteNav />
       <main id="main" className="mx-auto max-w-3xl px-5 py-20">
-        <h1 className="text-balance text-5xl font-bold tracking-tight sm:text-6xl">
-          We're building for the students <span className="text-gradient-primary">no one builds for.</span>
+        <p className="eyebrow">Our mission</p>
+        <h1 className="font-display mt-4 text-balance text-5xl font-semibold leading-tight tracking-tight sm:text-6xl">
+          We're building for the students <span className="text-primary">no one builds for.</span>
         </h1>
         <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
           <p>
@@ -44,7 +45,7 @@ function Mission() {
           href={CAL_URL}
           target="_blank"
           rel="noreferrer"
-          className="btn-glow mt-12 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-primary-glow px-7 py-4 text-base font-semibold text-primary-foreground"
+          className="btn-primary mt-12 px-7 py-4 text-base"
         >
           Talk to us <ArrowRight className="h-4 w-4" />
         </a>
