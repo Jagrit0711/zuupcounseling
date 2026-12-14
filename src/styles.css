@@ -288,6 +288,40 @@
 
 /* ---------- Motion safety ---------- */
 
+.break-ui-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem;
+  border: 1px dashed color-mix(in srgb, var(--primary) 45%, var(--border));
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+}
+
+.break-ui-toggle button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  color: var(--muted-foreground);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.break-ui-toggle button:hover,
+.break-ui-toggle button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.break-ui-toggle button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

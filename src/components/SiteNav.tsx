@@ -1,18 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/zuup-logo.png";
-import {
-  Mail,
-  Phone,
-  Linkedin,
-  ExternalLink,
-  Code2,
-  Timer,
-  ShieldCheck,
-  GraduationCap,
-  Trophy,
-  Heart,
-  ArrowUpRight,
-} from "lucide-react";
 
 const CAL_URL = "https://cal.com/jagritsachdev/30min";
 
@@ -114,22 +101,21 @@ function FooterLink({ link }: { link: FooterLinkItem }) {
     <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined} className={cls}>
       <span>{link.label}</span>
       {link.external && (
-        <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" aria-hidden="true" />
+        <span className="text-xs opacity-0 transition-opacity group-hover:opacity-70" aria-hidden="true">↗</span>
       )}
     </a>
   );
 }
 
-function Badge({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
-      <span className="text-primary" aria-hidden="true">{icon}</span>
+    <span className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
       {children}
     </span>
   );
 }
 
-function ToolCard({ icon, title, sub, href }: { icon: React.ReactNode; title: string; sub: string; href: string }) {
+function ToolCard({ index, title, sub, href }: { index: string; title: string; sub: string; href: string }) {
   return (
     <a
       href={href}
@@ -137,14 +123,14 @@ function ToolCard({ icon, title, sub, href }: { icon: React.ReactNode; title: st
       rel="noreferrer"
       className="group flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
     >
-      <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/12 text-primary" aria-hidden="true">
-        {icon}
+      <span className="font-mono text-xs font-semibold tracking-[0.18em] text-primary" aria-hidden="true">
+        {index}
       </span>
       <span className="flex-1">
         <span className="block text-sm font-semibold text-foreground">{title}</span>
         <span className="block font-mono text-[11px] text-muted-foreground">{sub}</span>
       </span>
-      <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true" />
+      <span className="text-sm text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true">↗</span>
     </a>
   );
 }
@@ -162,17 +148,17 @@ export function SiteFooter() {
                 What is <span className="text-primary">Zuup?</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Zuup is a teen-led NPO empowering underprivileged youth through free training in
+                Zuup is a teen-led nonprofit empowering underprivileged youth through free training in
                 graphic design, video editing, web development, and coding. We build developer
                 tools (ZuupCode, ZuupTime, Zuup Auth), run school programs and hackathons, and
                 place trainees into real freelance work.
                 <span className="text-foreground"> Empowerment over charity.</span>
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Badge icon={<Trophy className="h-3 w-3" />}>SME Business of the Year 2025</Badge>
-                <Badge icon={<GraduationCap className="h-3 w-3" />}>500+ Youth Trained</Badge>
-                <Badge icon={<Heart className="h-3 w-3" />}>150+ Placements</Badge>
-                <Badge icon={<ShieldCheck className="h-3 w-3" />}>10+ Partner NGOs</Badge>
+                <Badge>SME Business of the Year 2025</Badge>
+                <Badge>500+ Youth Trained</Badge>
+                <Badge>150+ Placements</Badge>
+                <Badge>10+ Partner NGOs</Badge>
               </div>
             </div>
             <div className="flex flex-col items-start gap-3 md:items-end">
@@ -182,7 +168,7 @@ export function SiteFooter() {
                 rel="noreferrer"
                 className="btn-ghost px-4 py-2 text-sm"
               >
-                Visit zuup.dev <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                Visit zuup.dev <span aria-hidden="true">↗</span>
               </a>
               <a
                 href={CAL_URL}
@@ -200,9 +186,9 @@ export function SiteFooter() {
       {/* Tools row */}
       <div className="mx-auto max-w-6xl px-5 pt-12">
         <div className="grid gap-3 sm:grid-cols-3">
-          <ToolCard icon={<Code2 className="h-4 w-4" />} title="ZuupCode" sub="BROWSER IDE · 30+ LANGS" href="https://code.zuup.dev" />
-          <ToolCard icon={<Timer className="h-4 w-4" />} title="ZuupTime" sub="CODING TIME TRACKER" href="https://time.zuup.dev" />
-          <ToolCard icon={<ShieldCheck className="h-4 w-4" />} title="Zuup Auth" sub="OAUTH 2.1 · DEVELOPER-FIRST" href="https://auth.zuup.dev" />
+          <ToolCard index="01" title="ZuupCode" sub="BROWSER IDE · 30+ LANGS" href="https://code.zuup.dev" />
+          <ToolCard index="02" title="ZuupTime" sub="CODING TIME TRACKER" href="https://time.zuup.dev" />
+          <ToolCard index="03" title="Zuup Auth" sub="OAUTH 2.1 · DEVELOPER-FIRST" href="https://auth.zuup.dev" />
         </div>
       </div>
 
@@ -224,19 +210,19 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-2.5">
               <li>
                 <a href="mailto:jagrit@zuup.dev" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-                  <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span className="w-4 font-mono text-primary" aria-hidden="true">→</span>
                   <span>jagrit@zuup.dev</span>
                 </a>
               </li>
               <li>
                 <a href="tel:+911135504576" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-                  <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span className="w-4 font-mono text-primary" aria-hidden="true">→</span>
                   <span>+91 113-550-4576</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.linkedin.com/in/jagritsachdev" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-                  <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span className="w-4 font-mono text-primary" aria-hidden="true">→</span>
                   <span>Jagrit Sachdev</span>
                 </a>
               </li>
@@ -267,10 +253,8 @@ export function SiteFooter() {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 font-mono text-[11px] text-muted-foreground sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} ZUUP — TEEN-LED NPO · A ZYLON LABS INITIATIVE</p>
-          <p className="inline-flex items-center gap-1.5">
-            MADE WITH <Heart className="h-3 w-3 fill-primary text-primary" aria-hidden="true" /> IN INDIA
-          </p>
+          <p>© {new Date().getFullYear()} ZUUP — TEEN-LED NONPROFIT · A ZYLON LABS INITIATIVE</p>
+          <p>MADE WITH CARE IN INDIA</p>
         </div>
       </div>
     </footer>

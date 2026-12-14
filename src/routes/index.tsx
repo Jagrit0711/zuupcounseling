@@ -2,8 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav, SiteFooter, CAL_URL } from "@/components/SiteNav";
 import { useInView } from "@/hooks/use-in-view";
-import { ROUTES, REGIONS, KINDS, KIND_LABEL, type AidKind, type RegionId } from "@/data/fullRides";
-import { ArrowRight, ArrowDown, Check, X, Plane, Search, Rocket, GraduationCap } from "lucide-react";
+import { ROUTES, REGIONS, KINDS, KIND_LABEL, type AidKind, type RegionId, type Route as AidRoute } from "@/data/fullRides";
 import {
   Accordion,
   AccordionContent,
@@ -75,14 +74,14 @@ function Hero() {
               rel="noreferrer"
               className="btn-primary px-7 py-3.5 text-base"
             >
-              Book the free call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Book the free call <span aria-hidden="true">→</span>
             </a>
             <a href="#board" className="btn-ghost px-7 py-3.5 text-base">
-              See the departure board <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              See the departure board <span aria-hidden="true">↓</span>
             </a>
           </div>
           <p className="eyebrow mt-10 leading-relaxed tracking-[0.18em]">
-            SME Business of the Year 2025 · Teen-led NPO · 500+ youth trained · Published research
+            SME Business of the Year 2025 · Teen-led nonprofit · 500+ youth trained · Published research
           </p>
         </div>
 
@@ -118,7 +117,7 @@ function BoardingPass() {
               <p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">FROM</p>
               <p className="font-display mt-1 text-2xl font-semibold sm:text-3xl">Where you are</p>
             </div>
-            <Plane className="mb-2 h-5 w-5 shrink-0 -rotate-0 text-primary" aria-hidden="true" />
+            <span className="mb-2 shrink-0 font-mono text-lg text-primary" aria-hidden="true">→</span>
             <div className="text-right">
               <p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">TO</p>
               <p className="font-display mt-1 text-2xl font-semibold text-primary sm:text-3xl">
@@ -161,6 +160,43 @@ function PassField({ label, value, highlight }: { label: string; value: string; 
       </dd>
     </div>
   );
+}
+
+type BoardMode = "demo" | "worst" | "empty" | "one" | "huge";
+const BOARD_MODES: BoardMode[] = ["demo", "worst", "empty", "one", "huge"];
+
+function isBoardMode(value: string | null): value is BoardMode {
+  return value !== null && BOARD_MODES.includes(value as BoardMode);
+}
+
+function getBoardRoutes(mode: BoardMode): AidRoute[] {
+  if (mode === "empty") return [];
+  if (mode === "one") return ROUTES.slice(0, 1);
+  if (mode === "huge") {
+    return Array.from({ length: 1000 }, (_, index) => ({
+      ...ROUTES[index % ROUTES.length],
+      name: `${ROUTES[index % ROUTES.length].name} route ${index + 1}`,
+    }));
+  }
+  if (mode === "worst") {
+    return [
+      {
+        name: "International Institute for Students with Extremely Long Programme Names",
+        flag: "🌍",
+        note: "Need-based full ride with a long eligibility note that should wrap cleanly instead of pushing the board wider than the viewport.",
+        region: "glb",
+        kind: "program",
+      },
+      {
+        name: "École Polytechnique",
+        flag: "🇫🇷",
+        note: "Tuition-free + DAAD",
+        region: "eur",
+        kind: "free",
+      },
+    ];
+  }
+  return ROUTES;
 }
 
 /* --------------------------------- Shared --------------------------------- */
@@ -235,9 +271,9 @@ function Ledger({ heading, items, negative }: { heading: string; items: string[]
         {items.map((item) => (
           <li key={item} className="flex items-start gap-3 px-6 py-4">
             {negative ? (
-              <X className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+              <span className="mt-0.5 w-4 shrink-0 font-mono text-destructive" aria-hidden="true">−</span>
             ) : (
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span className="mt-0.5 w-4 shrink-0 font-mono text-primary" aria-hidden="true">+</span>
             )}
             <span className={negative ? "text-muted-foreground" : "text-foreground"}>{item}</span>
           </li>
@@ -260,7 +296,6 @@ function TwoTracks() {
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <Track
-            icon={<GraduationCap className="h-5 w-5" aria-hidden="true" />}
             code="TRACK A"
             title="Study abroad"
             items={[
@@ -270,7 +305,6 @@ function TwoTracks() {
             ]}
           />
           <Track
-            icon={<Rocket className="h-5 w-5" aria-hidden="true" />}
             code="TRACK B"
             title="Build your path"
             items={[
@@ -286,12 +320,10 @@ function TwoTracks() {
 }
 
 function Track({
-  icon,
   code,
   title,
   items,
 }: {
-  icon: React.ReactNode;
   code: string;
   title: string;
   items: string[];
@@ -299,9 +331,7 @@ function Track({
   return (
     <div className="rounded-lg border border-border bg-card p-7 transition-colors hover:border-primary/40">
       <div className="flex items-center justify-between">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-primary/12 text-primary">
-          {icon}
-        </span>
+        <span className="font-mono text-sm font-semibold tracking-[0.16em] text-primary">{code}</span>
         <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">
           {code}
         </span>
@@ -310,7 +340,7 @@ function Track({
       <ul className="mt-4 space-y-2.5">
         {items.map((i) => (
           <li key={i} className="flex items-start gap-2.5 text-muted-foreground">
-            <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /> {i}
+            <span className="mt-1 w-4 shrink-0 font-mono text-primary" aria-hidden="true">+</span> {i}
           </li>
         ))}
       </ul>
@@ -417,17 +447,33 @@ function TheBoard() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<RegionId | "all">("all");
   const [kind, setKind] = useState<AidKind | "all">("all");
+  const devFixtures = import.meta.env.DEV;
+  const [boardMode, setBoardMode] = useState<BoardMode>(() => {
+    if (!devFixtures || typeof window === "undefined") return "demo";
+    const requested = new URLSearchParams(window.location.search).get("data");
+    return isBoardMode(requested) ? requested : "demo";
+  });
   const { ref, inView } = useInView<HTMLDivElement>();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ROUTES.filter((r) => {
+    return getBoardRoutes(boardMode).filter((r) => {
       if (region !== "all" && r.region !== region) return false;
       if (kind !== "all" && r.kind !== kind) return false;
       if (q && !`${r.name} ${r.note}`.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [query, region, kind]);
+  }, [boardMode, query, region, kind]);
+
+  const changeBoardMode = (next: BoardMode) => {
+    setBoardMode(next);
+    if (devFixtures && typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (next === "demo") url.searchParams.delete("data");
+      else url.searchParams.set("data", next);
+      window.history.replaceState({}, "", url);
+    }
+  };
 
   const regionCode = (id: RegionId) => REGIONS.find((r) => r.id === id)?.code ?? "";
 
@@ -450,16 +496,12 @@ function TheBoard() {
         <div className="mt-10 flex flex-col gap-4">
           <label className="relative block max-w-md">
             <span className="sr-only">Search destinations</span>
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a university or program"
-              className="w-full rounded-md border border-input bg-card py-2.5 pl-10 pr-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full rounded-md border border-input bg-card px-4 py-2.5 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by region">
@@ -539,9 +581,20 @@ function TheBoard() {
           plan around it.
         </p>
 
+        {devFixtures && (
+          <div className="break-ui-toggle mt-6" aria-label="Development data fixtures">
+            <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">DEV DATA</span>
+            {BOARD_MODES.map((mode) => (
+              <button key={mode} type="button" aria-pressed={boardMode === mode} onClick={() => changeBoardMode(mode)}>
+                {mode}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <a href={CAL_URL} target="_blank" rel="noreferrer" className="btn-primary px-6 py-3 text-sm">
-            Find your routes on the call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Find your routes on the call <span aria-hidden="true">→</span>
           </a>
           <p className="text-sm text-muted-foreground">
             …plus the many more we map to your specific profile.
@@ -645,7 +698,7 @@ function TheFare() {
         </div>
         <p className="eyebrow mt-8 leading-relaxed tracking-[0.18em]">
           No commissions from universities · No tie-ups shaping advice · No loan pushing ·
-          Registered teen-led NPO
+          Teen-led nonprofit
         </p>
       </div>
     </section>
@@ -680,7 +733,7 @@ function FAQ() {
     },
     {
       q: "What's the catch?",
-      a: "There isn't one. Zuup is a registered teen-led nonprofit. We take no commissions from universities and have no tie-ups shaping our advice, so the only thing we optimize for is your outcome.",
+      a: "There isn't one. Zuup is a teen-led nonprofit. We take no commissions from universities and have no tie-ups shaping our advice, so the only thing we optimize for is your outcome.",
     },
     {
       q: "Do I need good grades?",
@@ -742,7 +795,7 @@ function FinalCTA() {
             rel="noreferrer"
             className="btn-primary mt-8 px-8 py-4 text-base"
           >
-            Book the free call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Book the free call <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav, SiteFooter, CAL_URL } from "@/components/SiteNav";
-import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/mission")({
   head: () => ({
@@ -47,7 +46,7 @@ function Mission() {
           rel="noreferrer"
           className="btn-primary mt-12 px-7 py-4 text-base"
         >
-          Talk to us <ArrowRight className="h-4 w-4" />
+          Talk to us <span aria-hidden="true">→</span>
         </a>
       </main>
       <SiteFooter />
